@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentGrade Manager</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="badge"><i class='bx bx-brain'></i> STUDENTGRADE MANAGER</div>
+            <h1>Gestion des notes<br><span>étudiantes.</span></h1>
+            <p class="subtitle">// suivi • moyennes • classement • export</p>
+        </header>
+
+        <!-- Top Statistics -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-students">0</div>
+                <div class="stat-label">ÉTUDIANTS</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value text-green" id="stat-class-avg">-</div>
+                <div class="stat-label">MOYENNE CLASSE</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value text-yellow" id="stat-best-grade">-</div>
+                <div class="stat-label">MEILLEURE NOTE</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value text-blue" id="stat-success-rate">0%</div>
+                <div class="stat-label">TAUX DE RÉUSSITE</div>
+            </div>
+        </section>
+
+        <div class="main-content">
+            <!-- Left Panel -->
+            <aside class="left-panel">
+                <!-- Tabbed Forms Card -->
+                <div class="glass-card form-card">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="add-student">+ ÉTUDIANT</button>
+                        <button class="tab-btn" data-tab="add-grade">+ NOTE</button>
+                    </div>
+
+                    <!-- Add Student Form -->
+                    <div class="tab-content active" id="add-student-tab">
+                        <h3 class="section-title">NOUVEL ÉTUDIANT</h3>
+                        <form id="student-form">
+                            <div class="form-group">
+                                <label>PRÉNOM & NOM</label>
+                                <input type="text" id="student-name" placeholder="ex: Marie Dupont" required>
+                            </div>
+                            <div class="form-group">
+                                <label>FILIÈRE / CLASSE</label>
+                                <input type="text" id="student-major" placeholder="ex: INFO-L2, MATH-L1" required>
+                            </div>
+                            <button type="submit" class="btn-primary">+ Ajouter l'étudiant</button>
+                        </form>
+                    </div>
+
+                    <!-- Add Grade Form -->
+                    <div class="tab-content" id="add-grade-tab" style="display: none;">
+                        <h3 class="section-title">NOUVELLE NOTE</h3>
+                        <form id="grade-form">
+                            <div class="form-group">
+                                <label>ÉTUDIANT</label>
+                                <select id="grade-student" required>
+                                    <option value="" disabled selected>Sélectionner un étudiant...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>MATIÈRE</label>
+                                <input type="text" id="grade-subject" placeholder="ex: Mathématiques" required>
+                            </div>
+                            <div class="form-group">
+                                <label>NOTE (/20)</label>
+                                <input type="number" id="grade-value" min="0" max="20" step="0.25" placeholder="ex: 15.5" required>
+                            </div>
+                            <button type="submit" class="btn-primary btn-alt">+ Ajouter la note</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Actions Card -->
+                <div class="glass-card actions-card">
+                    <h3 class="section-title">ACTIONS</h3>
+                    <div class="actions-grid">
+                        <button class="btn-outline" id="btn-export"><i class='bx bx-download'></i> Exporter CSV</button>
+                        <button class="btn-outline" id="btn-demo"><i class='bx bx-data'></i> Données démo</button>
+                        <button class="btn-danger" id="btn-clear"><i class='bx bx-trash'></i> Tout effacer</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Panel (Table) -->
+            <main class="right-panel">
+                <div class="glass-card table-card">
+                    <div class="table-header">
+                        <h3 class="section-title">TABLEAU DES ÉTUDIANTS</h3>
+                        <div class="table-controls">
+                            <div class="search-box">
+                                <i class='bx bx-search'></i>
+                                <input type="text" id="search-input" placeholder="Rechercher...">
+                            </div>
+                            <select id="sort-select" class="sort-select">
+                                <option value="name-asc">Nom A-Z</option>
+                                <option value="name-desc">Nom Z-A</option>
+                                <option value="avg-desc">Moyenne ⬇</option>
+                                <option value="avg-asc">Moyenne ⬆</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table id="students-table">
+                            <thead>
+                                <tr>
+                                    <th width="5%">#</th>
+                                    <th width="30%">ÉTUDIANT</th>
+                                    <th width="20%">FILIÈRE</th>
+                                    <th width="20%">NOTES</th>
+                                    <th width="15%">MOYENNE</th>
+                                    <th width="10%">ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Data will be inserted here -->
+                            </tbody>
+                        </table>
+                        
+                        <div id="empty-state" class="empty-state">
+                            <i class='bx bxs-graduation empty-icon'></i>
+                            <p>Aucun étudiant. Ajoutez-en un depuis le panneau gauche.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
